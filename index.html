@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberQuiz</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- SOUND EFFECTS -->
+    <audio id="correct-sound" src="correct.mp3"></audio>
+    <audio id="wrong-sound" src="wrong.mp3"></audio>
+
+    <div class="app">
+
+        <!-- ===================================
+             LOGIN / CHOICE SCREEN (first slide)
+        ==================================== -->
+        <section id="login-panel">
+
+            <h2>Welcome to CyberQuiz</h2>
+
+            <p class="muted">Sign in to save progress, or play as a guest without signing in.</p>
+
+            <div class="login-actions">
+                <button id="google-btn" class="google-btn">Sign in (enter your name)</button>
+                <button id="guest-btn" class="guest-btn">Play as Guest (Stay logged out)</button>
+            </div>
+
+            <p class="small">No account? Playing as a guest will not store progress locally.</p>
+
+        </section>
+
+        <!-- ===================================
+             WELCOME SCREEN
+        ==================================== -->
+        <section id="welcome-screen" class="hidden">
+
+            <h1>🛡️ CyberQuiz</h1>
+
+            <p>
+                Test your cyber safety knowledge with real-life online scenarios.
+            </p>
+
+            <div class="welcome-badges">
+                <div class="badge">13 Questions</div>
+                <div class="badge">10s per question</div>
+                <div class="badge">Learn from explanations</div>
+            </div>
+
+            <div class="mode-card">
+                <p>Select your mission mode:</p>
+                <label class="mode-option">
+                    <input type="radio" name="mode" value="standard" checked>
+                    Standard — steady pace, full briefing
+                </label>
+                <label class="mode-option">
+                    <input type="radio" name="mode" value="challenge">
+                    Challenge — faster timer, higher pressure
+                </label>
+            </div>
+
+            <div class="welcome-actions">
+                <button id="start-btn">
+                    Launch Mission
+                </button>
+            </div>
+
+            <div id="welcome-score" class="hidden">
+                <div class="badge">High Score: <span id="high-score-value">0</span></div>
+                <div class="badge">Best Streak: <span id="top-streak-value">0</span></div>
+            </div>
+
+        </section>
+
+        <!-- ===================================
+             MISSION BRIEFING SCREEN
+        ==================================== -->
+        <section id="mission-briefing" class="hidden">
+
+            <div class="briefing-header">
+                <h1>🎯 Mission Briefing</h1>
+                <p>Get ready to test your cyber safety knowledge</p>
+            </div>
+
+            <!-- HOW TO PLAY -->
+            <div class="briefing-card">
+                <h3>📋 How to Play</h3>
+                <ul class="instructions-list">
+                    <li>Read each scenario carefully</li>
+                    <li>Choose the safest action to protect your privacy</li>
+                    <li>Earn points for correct decisions and learn from explanations</li>
+                    <li>In Challenge mode you'll have less time, so stay sharp</li>
+                </ul>
+            </div>
+
+            <!-- PLAYER PROGRESS BAR -->
+            <div class="briefing-card">
+                <h3>📊 Your Progress</h3>
+                <div class="player-progress-section">
+                    <div class="progress-info">
+                        <span class="progress-label">Questions Completed</span>
+                        <span class="progress-stat"><span id="briefing-progress-count">0</span>/<span id="total-questions">13</span></span>
+                    </div>
+                    <div class="player-progress-bar">
+                        <div class="player-progress-fill" id="briefing-progress-fill"></div>
+                    </div>
+                    <div class="progress-percentage" id="briefing-progress-percent">0%</div>
+                </div>
+            </div>
+
+            <!-- MISSION STATS -->
+            <div class="briefing-card stats-card">
+                <div class="stat-item">
+                    <span class="stat-label">Current Score</span>
+                    <span class="stat-value" id="briefing-current-score">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Best Streak</span>
+                    <span class="stat-value" id="briefing-best-streak">0</span>
+                </div>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="briefing-actions">
+                <button id="start-quiz-btn" class="google-btn">
+                    ▶️ Start Mission
+                </button>
+                <button id="back-to-welcome-btn" class="guest-btn">
+                    ← Back
+                </button>
+            </div>
+
+        </section>
+
+        <!-- ===================================
+             QUIZ SCREEN
+        ==================================== -->
+        <main id="quiz-screen" class="hidden">
+
+            <!-- GAME CONTROLS -->
+            <div id="game-controls">
+
+                <button id="pause-btn" class="control-btn">
+                    ⏸️ Pause
+                </button>
+
+                <button id="hint-btn" class="control-btn">
+                    💡 Hint
+                </button>
+
+                <button id="skip-btn" class="control-btn">
+                    ⏭️ Skip
+                </button>
+
+                <button id="exit-btn" class="control-btn">
+                    ❌ Exit
+                </button>
+
+            </div>
+
+            <!-- PROGRESS BAR -->
+            <div id="progress-bar">
+                <div id="progress-fill"></div>
+            </div>
+
+            <!-- QUESTION META -->
+            <div id="question-meta">
+
+                <span id="question-number">
+                    Question 1
+                </span>
+
+                <span id="timer">
+                    Time Left: 10s
+                </span>
+
+                <span id="score">
+                    Score: 0
+                </span>
+
+            </div>
+
+            <div id="live-stats" class="hidden">
+                <span id="streak">Streak: 0</span>
+                <span id="lifeline-status">Lifelines ready</span>
+            </div>
+
+            <!-- QUESTION -->
+            <h2 id="question-text">
+                Question appears here
+            </h2>
+
+            <!-- ANSWER CHOICES -->
+            <div id="choices">
+
+                <!-- Buttons generated by JavaScript -->
+
+            </div>
+
+            <!-- FEEDBACK -->
+            <div id="feedback" class="hidden">
+
+                <p id="feedback-text">
+                    Correct!
+                </p>
+
+                <p id="feedback-explanation">
+                    Explanation appears here.
+                </p>
+
+            </div>
+
+            <div id="summary-panel" class="hidden">
+                <h3>Summary</h3>
+                <p id="summary-text"></p>
+                <div class="summary-grid">
+                    <div class="summary-card"><strong>Score</strong><span id="summary-score">0</span></div>
+                    <div class="summary-card"><strong>Accuracy</strong><span id="summary-accuracy">0%</span></div>
+                    <div class="summary-card"><strong>Correct</strong><span id="summary-correct">0</span></div>
+                    <div class="summary-card"><strong>Best Streak</strong><span id="summary-streak">0</span></div>
+                </div>
+            </div>
+
+            <button id="achievement-btn" class="control-btn hidden">
+                View Achievement
+            </button>
+
+            <div id="achievement-panel" class="hidden">
+                <div class="achievement-title">Achievement unlocked</div>
+                <div id="achievement-badge" class="achievement-badge"></div>
+                <p id="achievement-description" class="achievement-desc"></p>
+            </div>
+
+            <!-- NEXT QUESTION BUTTON -->
+            <button id="next-btn">
+                Next Question
+            </button>
+
+            <!-- PLAY AGAIN BUTTON -->
+            <button id="play-again-btn" class="hidden">
+                Play Again
+            </button>
+
+        </main>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="main.js"></script>
+
+</body>
+
+</html>
